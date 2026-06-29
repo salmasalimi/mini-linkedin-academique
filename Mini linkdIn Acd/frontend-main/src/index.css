@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply bg-linkedin-bg text-linkedin-text font-sans antialiased;
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-linkedin-blue text-white font-medium py-2 px-4 rounded-full transition-all duration-200 hover:bg-linkedin-hover hover:shadow-sm active:scale-[0.99];
+  }
+  .btn-outline {
+    @apply border border-linkedin-blue text-linkedin-blue font-medium py-2 px-4 rounded-full transition-all duration-200 hover:bg-blue-50 hover:shadow-sm active:scale-[0.99];
+  }
+  .glass-card {
+    @apply bg-white border border-gray-200 rounded-xl shadow-sm p-5 transition-shadow duration-200 hover:shadow-md;
+  }
+  .input-linkedin {
+    @apply w-full border border-gray-300 rounded-md py-2.5 px-3 outline-none transition-all focus:border-linkedin-blue focus:ring-1 focus:ring-linkedin-blue;
+  }
+  .section-title {
+    @apply text-xl font-bold text-gray-900 tracking-tight;
+  }
+}
+
+/* Admin Layout Vanilla CSS (appended) */
+.table-container { width: 100%; overflow-x: auto; background-color: white; border-radius: 8px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); border: 1px solid #e5e7eb; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+th { background-color: #f9fafb; font-weight: 600; color: #6b7280; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+tbody tr:hover { background-color: #f9fafb; }
+
+.app-layout { display: flex; height: 100vh; overflow: hidden; }
+.sidebar { width: 260px; background-color: #1e293b; color: #f8fafc; display: flex; flex-direction: column; }
+.sidebar-header { padding: 1.5rem; font-size: 1.25rem; font-weight: 700; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; alignItems: center; gap: 0.75rem; }
+.sidebar-nav { padding: 1rem 0; flex-grow: 1; }
+.nav-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1.5rem; color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: all 0.2s; font-weight: 500; }
+.nav-item:hover, .nav-item.active { background-color: rgba(255, 255, 255, 0.1); color: white; border-left: 4px solid #3b82f6; }
+
+.main-content { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; }
+.topbar { height: 64px; background-color: white; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: flex-end; padding: 0 2rem; }
+.content-area { padding: 2rem; overflow-y: auto; flex-grow: 1; }
+.page-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; color: #1f2937; }
+@keyframes popupReaction {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-reaction {
+  animation: popupReaction 0.2s ease;
+}
+
+/* Animations ajoutées pour le projet */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInUp { animation: fadeInUp 0.3s ease-out both; }
+
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%,60% { transform: translateX(-6px); }
+  40%,80% { transform: translateX(6px); }
+}
+.animate-shake { animation: shake 0.4s ease; }

@@ -1,0 +1,27 @@
+# IDE / Editor folders
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Java / Maven target folders
+**/target/
+**/build/
+*.class
+
+# Node / JS dependencies and builds
+**/node_modules/
+**/dist/
+.eslintcache
+
+# Logs and temporary files
+*.log
+args.txt
+.DS_Store
+
+# Uploads directory
+/uploads/
+/Mini linkdIn Acd/uploads/
